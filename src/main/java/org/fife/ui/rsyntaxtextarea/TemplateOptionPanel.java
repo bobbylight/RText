@@ -114,7 +114,7 @@ public class TemplateOptionPanel extends OptionsDialogPanel {
 		if (manager!=null) {
 			CodeTemplate[] templates = manager.getTemplates();
 			for (CodeTemplate template : templates) {
-				tableModel.addRow(new Object[]{
+				tableModel.addRow(new Object[] {
 					template.getID(),
 					// Deep copy.
 					new TemplateWrapper((CodeTemplate)template.clone()),
@@ -285,6 +285,8 @@ public class TemplateOptionPanel extends OptionsDialogPanel {
 		}
 
 		/**
+		 * Returns the after-caret text entered.
+		 *
 		 * @return The after-caret text entered, or <code>null</code> if
 		 *         the dialog was cancelled.
 		 */
@@ -293,6 +295,8 @@ public class TemplateOptionPanel extends OptionsDialogPanel {
 		}
 
 		/**
+		 * Returns the before-caret text entered.
+		 *
 		 * @return The before-caret text entered, or <code>null</code> if
 		 *         the dialog was cancelled.
 		 */
@@ -301,6 +305,8 @@ public class TemplateOptionPanel extends OptionsDialogPanel {
 		}
 
 		/**
+		 * Returns the id entered.
+		 *
 		 * @return The id entered, or <code>null</code> if
 		 *         the dialog was cancelled.
 		 */
@@ -386,7 +392,7 @@ public class TemplateOptionPanel extends OptionsDialogPanel {
 	 * A document filter that only allows letters, numbers, and
 	 * '_' to go through.
 	 */
-	private static final class TemplateNameDocumentFilter extends PickyDocumentFilter{
+	private static final class TemplateNameDocumentFilter extends PickyDocumentFilter {
 
 		@Override
 		protected String cleanseImpl(String text) {

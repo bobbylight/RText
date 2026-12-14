@@ -26,6 +26,8 @@ import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
  */
 public class SyntaxFilters implements SyntaxConstants {
 
+	private static final System.Logger LOGGER = System.getLogger(SyntaxFilters.class.getName());
+
 	/**
 	 * One filter set for every file type except plain text.  This is a
 	 * mapping from styles to <code>List</code>s of filename patterns.
@@ -76,7 +78,7 @@ public class SyntaxFilters implements SyntaxConstants {
 						setFiltersForSyntaxStyle(style, temp.substring(colon+1));
 					}
 					else { // Should never happen (except updating older RTexts)
-						System.err.println("Invalid saved filter string.  Using default syntax filters");
+						LOGGER.log(System.Logger.Level.WARNING, "Invalid saved filter string.  Using default syntax filters");
 						restoreDefaultFileFilters();
 						return;
 					}
@@ -90,14 +92,14 @@ public class SyntaxFilters implements SyntaxConstants {
 					setFiltersForSyntaxStyle(style, filterStr.substring(colon+1));
 				}
 				else {
-					System.err.println("Invalid saved filter string.  Using default syntax filters");
+					LOGGER.log(System.Logger.Level.WARNING, "Invalid saved filter string.  Using default syntax filters");
 					restoreDefaultFileFilters();
 				}
 			} catch (IllegalArgumentException iae) {
 				// This can happen if a newer RText is opened and closed (so
 				// its filters are saved), then an old one is opened - the old
 				// one has problems parsing the new one's saved filters.
-				System.err.println("Error with syntax style, using defaults: " + iae.getMessage());
+				LOGGER.log(System.Logger.Level.WARNING, "Error with syntax style, using defaults: " + iae.getMessage());
 				restoreDefaultFileFilters();
 			}
 		}

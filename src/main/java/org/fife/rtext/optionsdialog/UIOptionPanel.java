@@ -108,7 +108,7 @@ public class UIOptionPanel extends OptionsDialogPanel implements ActionListener,
 		rtext.getMainView().setOverrideEditorStyles(false); // For now any overrides are just lost
 
 		// Refresh other option panels whose properties were affected
-		org.fife.ui.OptionsDialog dialog = getOptionsDialog();
+		var dialog = getOptionsDialog();
 		dialog.getPanelById(RTextAreaOptionPanel.OPTION_PANEL_ID).setValues(rtext);
 		dialog.getPanelById(RSyntaxTextAreaOptionPanel.OPTION_PANEL_ID).setValues(rtext);
 		// Options panels installed by plugins weren't loaded by the same

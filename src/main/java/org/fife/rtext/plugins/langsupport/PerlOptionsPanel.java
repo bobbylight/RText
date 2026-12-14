@@ -386,7 +386,7 @@ class PerlOptionsPanel extends OptionsDialogPanel {
 		if (contents!=null) {
 			String[] items = contents.split(";");
 			for (String item : items) {
-				model.addRow(new Object[]{item});
+				model.addRow(new Object[] {item});
 			}
 		}
 

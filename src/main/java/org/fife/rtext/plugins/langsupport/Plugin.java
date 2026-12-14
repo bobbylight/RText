@@ -68,6 +68,8 @@ import org.fife.ui.rtextarea.RTextScrollPane;
  */
 public class Plugin extends GUIPlugin<RText> {
 
+	private static final System.Logger LOGGER = System.getLogger(Plugin.class.getName());
+
 	private OptionsPanel optionsPanel;
 	private Listener listener;
 	private Map<String, Icon> pluginIcons;
@@ -377,7 +379,7 @@ public class Plugin extends GUIPlugin<RText> {
 			// Just in case the file went away out from under us
 			if (jar.exists()) {
 				LibraryInfo info = getLibraryInfo(jar);
-				if (prefs.java_classpath_src[i]!=null) {
+				if (prefs.java_classpath_src[i] != null) {
 					File src = new File(prefs.java_classpath_src[i]);
 					if (src.isFile()) {
 						info.setSourceLocation(new ZipSourceLocation(src));
@@ -762,9 +764,7 @@ public class Plugin extends GUIPlugin<RText> {
 							g.addLineTrackingIcon(line, icon,
 									notice.getMessage());
 						} catch (BadLocationException ble) { // Never happens
-							System.err.println("*** Error adding notice:\n" +
-									notice + ":");
-							ble.printStackTrace();
+							LOGGER.log(System.Logger.Level.ERROR, "Error adding notice: " + notice, ble);
 						}
 					}
 				}

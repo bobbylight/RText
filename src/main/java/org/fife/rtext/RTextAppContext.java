@@ -131,11 +131,11 @@ public class RTextAppContext extends AppContext<RText, RTextPrefs> {
 		prefs.dividerLocations[DockableWindowConstants.TOP]	= rtext.getSplitPaneDividerLocation(DockableWindowConstants.TOP);
 		prefs.dividerLocations[DockableWindowConstants.LEFT] = rtext.getSplitPaneDividerLocation(DockableWindowConstants.LEFT);
 		prefs.dividerLocations[DockableWindowConstants.BOTTOM] = rtext.getSplitPaneDividerLocation(DockableWindowConstants.BOTTOM);
-		prefs.dividerLocations[DockableWindowConstants.RIGHT]= rtext.getSplitPaneDividerLocation(DockableWindowConstants.RIGHT);
+		prefs.dividerLocations[DockableWindowConstants.RIGHT] = rtext.getSplitPaneDividerLocation(DockableWindowConstants.RIGHT);
 		prefs.dividerVisible[DockableWindowConstants.TOP]	= rtext.isDockableWindowGroupExpanded(DockableWindowConstants.TOP);
 		prefs.dividerVisible[DockableWindowConstants.LEFT] = rtext.isDockableWindowGroupExpanded(DockableWindowConstants.LEFT);
 		prefs.dividerVisible[DockableWindowConstants.BOTTOM] = rtext.isDockableWindowGroupExpanded(DockableWindowConstants.BOTTOM);
-		prefs.dividerVisible[DockableWindowConstants.RIGHT]= rtext.isDockableWindowGroupExpanded(DockableWindowConstants.RIGHT);
+		prefs.dividerVisible[DockableWindowConstants.RIGHT] = rtext.isDockableWindowGroupExpanded(DockableWindowConstants.RIGHT);
 		prefs.defaultLineTerminator		= mainView.getLineTerminator();
 		prefs.defaultEncoding			= mainView.getDefaultEncoding();
 		prefs.guessFileContentType		= mainView.getGuessFileContentType();

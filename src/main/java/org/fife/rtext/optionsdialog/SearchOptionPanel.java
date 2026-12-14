@@ -63,8 +63,6 @@ class SearchOptionPanel extends OptionsDialogPanel
 
 	private final DecimalFormat format;
 
-	private static final String PROPERTY	= "property";
-
 
 	/**
 	 * Constructor.

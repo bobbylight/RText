@@ -234,7 +234,7 @@ class TasksOptionPanel extends PluginOptionsDialogPanel<TasksPlugin>
 		if (identifiers!=null && identifiers.length()>0) {
 			String[] ids = identifiers.split("\\|");
 			for (String id : ids) {
-				model.addRow(new String[]{id});
+				model.addRow(new String[] {id});
 			}
 		}
 	}

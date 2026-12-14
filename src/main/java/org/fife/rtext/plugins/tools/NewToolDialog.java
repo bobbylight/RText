@@ -72,6 +72,8 @@ import org.fife.ui.rtextfilechooser.RTextFileChooser;
  */
 class NewToolDialog extends EscapableDialog implements ActionListener {
 
+	private static final System.Logger LOGGER = System.getLogger(NewToolDialog.class.getName());
+
 	private JTabbedPane tabPane;
 	private RTextFileChooser chooser;
 	private RDirectoryChooser dirChooser;
@@ -187,7 +189,7 @@ class NewToolDialog extends EscapableDialog implements ActionListener {
 			p.addCompletion(comp);
 		}
 		else {
-			System.err.println("Warning - split not found for: " + key);
+			LOGGER.log(System.Logger.Level.WARNING, "Split not found for: " + key);
 		}
 	}
 
@@ -450,7 +452,7 @@ class NewToolDialog extends EscapableDialog implements ActionListener {
 		argModel.setRowCount(0);
 		String[] args = tool.getArgs();
 		for (String arg : args) {
-			argModel.addRow(new String[]{arg});
+			argModel.addRow(new String[] {arg});
 		}
 
 		if (tool.getAppendEnvironmentVars()) {

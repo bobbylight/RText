@@ -70,7 +70,7 @@ class OpenAction extends AppAction<RText> {
 				String encoding = chooser.getEncoding();
 
 				// Add each file, one at a time.
-				File [] selectedFiles = chooser.getSelectedFiles();
+				File[] selectedFiles = chooser.getSelectedFiles();
 				for (File selectedFile : selectedFiles) {
 					String fileFullPath = selectedFile.getAbsolutePath();
 					mainView.openFile(fileFullPath, encoding);

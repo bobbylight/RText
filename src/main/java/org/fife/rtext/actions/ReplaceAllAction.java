@@ -79,17 +79,15 @@ class ReplaceAllAction extends AppAction<RText> implements AbstractSearchAction 
 			SearchResult result = SearchEngine.replaceAll(textArea, context);
 			int count = result.getCount();
 
-			if (count==-1) {
-				// TODO: Display an error about bad regex.
-			}
-			else if (count>0) {
+			// TODO: Display an error about bad regex when count==-1.
+			if (count>0) {
 				String temp = rtext.getString("ReplacedNOccString",
 					Integer.toString(count), searchString);
 				JOptionPane.showMessageDialog(rtext, temp,
 					rtext.getString("InfoDialogHeader"),
 					JOptionPane.INFORMATION_MESSAGE);
 			}
-			else { // count==0.
+			else if (count==0) {
 				searchString = HtmlUtil.escapeForHtml(searchString, null, false);
 				String temp = rtext.getString("CannotFindString", searchString);
 				// "null" parent returns focus to previously focused window,

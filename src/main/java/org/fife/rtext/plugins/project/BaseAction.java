@@ -20,7 +20,7 @@ import javax.swing.*;
  * @author Robert Futrell
  * @version 1.0
  */
-public abstract class BaseAction extends StandardAction implements PopupContent{
+public abstract class BaseAction extends StandardAction implements PopupContent {
 
 
 	protected BaseAction(String keyRoot) {
