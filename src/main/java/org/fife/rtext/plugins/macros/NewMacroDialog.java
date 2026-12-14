@@ -46,8 +46,6 @@ class NewMacroDialog extends EscapableDialog {
 	private JButton cancelButton;
 	private Macro macro;
 	private boolean isNew;
-	private static Icon errorIcon;
-	private static Icon warnIcon;
 
 	private static final int DECORATIVE_ICON_WIDTH = 12;
 

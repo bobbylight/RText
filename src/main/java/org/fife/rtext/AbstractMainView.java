@@ -19,7 +19,9 @@ import java.awt.image.BufferedImage;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.*;
+import java.net.ConnectException;
 import java.net.URL;
+import java.net.UnknownHostException;
 import java.nio.file.FileSystems;
 import java.util.*;
 import java.util.Timer;
@@ -658,7 +660,7 @@ public abstract class AbstractMainView extends JPanel
 		Object[] listeners = fromPanel.listenerList.getListenerList();
 		Class<CurrentTextAreaListener> ctalClass = CurrentTextAreaListener.class;
 		for (int i=0; i<listeners.length; i+=2) {
-			if (listeners[i]==ctalClass) {
+			if (listeners[i] == ctalClass) {
 				CurrentTextAreaListener l =
 						(CurrentTextAreaListener)listeners[i+1];
 				fromPanel.listenerList.remove(ctalClass, l);
@@ -940,7 +942,7 @@ public abstract class AbstractMainView extends JPanel
 		// Process the listeners last to first, notifying
 		// those that are interested in this event.
 		for (int i = listeners.length-2; i>=0; i-=2) {
-			if (listeners[i]==CurrentTextAreaListener.class) {
+			if (listeners[i] == CurrentTextAreaListener.class) {
 				((CurrentTextAreaListener)listeners[i+1]).
 					currentTextAreaPropertyChanged(
 						new CurrentTextAreaEvent(this, type,
@@ -1401,8 +1403,8 @@ public abstract class AbstractMainView extends JPanel
 
 			try {
 
-				java.awt.Toolkit toolkit = java.awt.Toolkit.getDefaultToolkit();
-				java.awt.Dimension dim = toolkit.getBestCursorSize(16,16);
+				Toolkit toolkit = Toolkit.getDefaultToolkit();
+				Dimension dim = toolkit.getBestCursorSize(16,16);
 				BufferedImage transparentImage = new BufferedImage(
 										dim.width, dim.height,
 										BufferedImage.TYPE_INT_ARGB);
@@ -2027,12 +2029,12 @@ public abstract class AbstractMainView extends JPanel
 			JOptionPane.showMessageDialog(this, desc, title,
 								JOptionPane.ERROR_MESSAGE);
 		}
-		else if (ioe instanceof java.net.ConnectException) {
+		else if (ioe instanceof ConnectException) {
 			desc = owner.getString("ErrorConnectionRefused");
 			JOptionPane.showMessageDialog(this, desc, title,
 								JOptionPane.ERROR_MESSAGE);
 		}
-		else if (ioe instanceof java.net.UnknownHostException) {
+		else if (ioe instanceof UnknownHostException) {
 			String host = ioe.getMessage(); // Usually the hostname.
 			if (host==null) {
 				host = "";
@@ -2041,7 +2043,7 @@ public abstract class AbstractMainView extends JPanel
 			JOptionPane.showMessageDialog(this, desc, title,
 								JOptionPane.ERROR_MESSAGE);
 		}
-		else if (ioe instanceof java.io.FileNotFoundException) {
+		else if (ioe instanceof FileNotFoundException) {
 			// For save operations, FileNotFoundException usually means
 			// "Access denied" or some other hard-to-decipher-from-a-stack-
 			// trace message, so for saves, just print the exception's
@@ -2439,6 +2441,25 @@ public abstract class AbstractMainView extends JPanel
 
 
 	/**
+	 * Adds an already-created text file to this tabbed pane.  This method is
+	 * synchronized so it doesn't interfere with the thread checking for files
+	 * being modified outside of the editor.
+	 *
+	 * @param fileNameAndPath The full path and name of the file to add.
+	 * @param charSet The encoding to use when reading/writing this file.
+	 *        If this value is <code>null</code>, the file is checked for
+	 *        Unicode; if it is Unicode, it is opened properly.  If it is not
+	 *        Unicode, a system default encoding is used.
+	 * @return <code>true</code> if the file was opened (or switched to),
+	 *         <code>false</code> otherwise (if the file does not exist and
+	 *         the user chose NOT to create it, for example).
+	 */
+	public boolean openFile(String fileNameAndPath, String charSet) {
+		return openFile(fileNameAndPath, charSet, false);
+	}
+
+
+	/**
 	 * Adds a file to this tabbed pane.  This method is synchronized so it
 	 * doesn't interfere with the thread checking for files being modified
 	 * outside of the editor.
@@ -2518,25 +2539,6 @@ public abstract class AbstractMainView extends JPanel
 		ensureFilesAreOpened(); // Keep at least 1 document open.
 		return false; // Nothing was opened.
 
-	}
-
-
-	/**
-	 * Adds an already-created text file to this tabbed pane.  This method is
-	 * synchronized so it doesn't interfere with the thread checking for files
-	 * being modified outside of the editor.
-	 *
-	 * @param fileNameAndPath The full path and name of the file to add.
-	 * @param charSet The encoding to use when reading/writing this file.
-	 *        If this value is <code>null</code>, the file is checked for
-	 *        Unicode; if it is Unicode, it is opened properly.  If it is not
-	 *        Unicode, a system default encoding is used.
-	 * @return <code>true</code> if the file was opened (or switched to),
-	 *         <code>false</code> otherwise (if the file does not exist and
-	 *         the user chose NOT to create it, for example).
-	 */
-	public boolean openFile(String fileNameAndPath, String charSet) {
-		return openFile(fileNameAndPath, charSet, false);
 	}
 
 
@@ -3138,7 +3140,7 @@ public abstract class AbstractMainView extends JPanel
 	public void setCaretStyle(TextMode mode, CaretStyle style) {
 		if (mode!=TextMode.INSERT && mode!=TextMode.OVERWRITE)
 			return;
-		if (carets[mode.ordinal()]!=style) {
+		if (carets[mode.ordinal()] != style) {
 			carets[mode.ordinal()] = style;
 			for (int i=0; i<getNumDocuments(); i++)
 				getRTextEditorPaneAt(i).setCaretStyle(mode, style);

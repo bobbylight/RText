@@ -111,7 +111,7 @@ class OpenInNewWindowAction extends AppAction<RText> {
 				}
 
 				// Add each file, one at a time, to our tabbed pane.
-				File [] selectedFiles = chooser.getSelectedFiles();
+				File[] selectedFiles = chooser.getSelectedFiles();
 				for (File selectedFile : selectedFiles) {
 					String file = selectedFile.getAbsolutePath();
 					newMainView.openFile(file, encoding);

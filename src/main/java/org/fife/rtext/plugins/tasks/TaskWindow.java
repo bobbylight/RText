@@ -110,6 +110,8 @@ class TaskWindow extends AbstractParserNoticeWindow
 
 
 	/**
+	 * Installs the task parser into all open text areas.
+	 *
 	 * @see #uninstallParser()
 	 */
 	private void installParser() {
@@ -225,6 +227,8 @@ class TaskWindow extends AbstractParserNoticeWindow
 
 
 	/**
+	 * Uninstalls the task parser from all open text areas.
+	 *
 	 * @see #installParser()
 	 */
 	private void uninstallParser() {

@@ -245,7 +245,7 @@ public abstract class AbstractParserNoticeWindow extends DockableWindow {
 	/**
 	 * A table cell renderer for icons.
 	 */
-	private static final class IconTableCellRenderer extends DefaultTableCellRenderer{
+	private static final class IconTableCellRenderer extends DefaultTableCellRenderer {
 
 		static final Border B = BorderFactory.createEmptyBorder(0, 5, 0, 5);
 

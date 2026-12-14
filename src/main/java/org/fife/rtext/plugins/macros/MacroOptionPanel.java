@@ -48,6 +48,8 @@ import org.fife.ui.rtextfilechooser.Utilities;
 class MacroOptionPanel extends PluginOptionsDialogPanel<MacroPlugin>
 						implements ModifiableTableListener {
 
+	private static final System.Logger LOGGER = System.getLogger(MacroOptionPanel.class.getName());
+
 	private final DefaultTableModel model;
 	private final ModifiableTable macroTable;
 
@@ -180,11 +182,10 @@ class MacroOptionPanel extends PluginOptionsDialogPanel<MacroPlugin>
 			File file = new File(deleted.getFile());
 			File parentDir = file.getParentFile();
 			if (parentDir!=null && parentDir.equals(exampleDir)) {
-				System.out.println("NOT deleting macro: " + deleted +
-						" (example macro)");
+				LOGGER.log(System.Logger.Level.INFO, "NOT deleting macro: " + deleted + " (example macro)");
 			}
 			else {
-				System.out.println("Deleting macro: " + deleted);
+				LOGGER.log(System.Logger.Level.INFO, "Deleting macro: " + deleted);
 				file.delete();
 			}
 		}

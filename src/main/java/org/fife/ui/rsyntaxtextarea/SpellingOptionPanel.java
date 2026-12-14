@@ -74,8 +74,8 @@ public class SpellingOptionPanel extends OptionsDialogPanel {
 	private ResourceBundle msg;
 
 	private static final String[][] DICTIONARIES = {
-		{ "English (United Kingdom)", SpellingSupport.DICTIONARIES[0] },
-		{ "English (United States)", SpellingSupport.DICTIONARIES[1] },
+		{"English (United Kingdom)", SpellingSupport.DICTIONARIES[0]},
+		{"English (United States)", SpellingSupport.DICTIONARIES[1]},
 	};
 
 

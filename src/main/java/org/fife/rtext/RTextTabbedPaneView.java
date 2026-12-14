@@ -29,6 +29,7 @@ import java.awt.event.MouseEvent;
 import java.io.File;
 import java.text.MessageFormat;
 import java.util.ResourceBundle;
+import java.util.TooManyListenersException;
 import javax.swing.AbstractAction;
 import javax.swing.JComponent;
 import javax.swing.JMenuItem;
@@ -94,7 +95,7 @@ class RTextTabbedPaneView extends AbstractMainView implements ChangeListener {
 		tabbedPane.setTransferHandler(transferHandler);
 		try {
 			tabbedPane.getDropTarget().addDropTargetListener(transferHandler);
-		} catch (java.util.TooManyListenersException tmle) {
+		} catch (TooManyListenersException tmle) {
 			owner.displayException(tmle);
 		}
 		TabDragListener tdl = new TabDragListener();

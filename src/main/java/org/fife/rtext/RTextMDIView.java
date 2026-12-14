@@ -10,6 +10,7 @@
 package org.fife.rtext;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.beans.PropertyVetoException;
@@ -30,6 +31,8 @@ import org.fife.ui.rtextarea.RTextScrollPane;
  * @version 1.0
  */
 class RTextMDIView extends AbstractMainView implements InternalFrameListener {
+
+	private static final System.Logger LOGGER = System.getLogger(RTextMDIView.class.getName());
 
 	private static final int CASCADE_X_INCREMENT		= 30;
 	private static final int CASCADE_Y_INCREMENT		= 30;
@@ -119,7 +122,7 @@ class RTextMDIView extends AbstractMainView implements InternalFrameListener {
 						try {
 							setDocumentDisplayNameAt(j, newTitle);
 						} catch (Exception e) {
-							System.err.println("Exception: " + e);
+							LOGGER.log(System.Logger.Level.WARNING, "Error setting document display name", e);
 						}
 					}
 				}
@@ -232,7 +235,7 @@ class RTextMDIView extends AbstractMainView implements InternalFrameListener {
 
 		JMenuItem menuItem = new JMenuItem(new AbstractAction() {
 								@Override
-								public void actionPerformed(java.awt.event.ActionEvent e) {
+								public void actionPerformed(ActionEvent e) {
 									tileWindowsVertically();
 								}
 							});
@@ -241,7 +244,7 @@ class RTextMDIView extends AbstractMainView implements InternalFrameListener {
 
 		menuItem = new JMenuItem(new AbstractAction() {
 								@Override
-								public void actionPerformed(java.awt.event.ActionEvent e) {
+								public void actionPerformed(ActionEvent e) {
 									tileWindowsHorizontally();
 								}
 							});
@@ -250,7 +253,7 @@ class RTextMDIView extends AbstractMainView implements InternalFrameListener {
 
 		menuItem = new JMenuItem(new AbstractAction() {
 								@Override
-								public void actionPerformed(java.awt.event.ActionEvent e) {
+								public void actionPerformed(ActionEvent e) {
 									cascadeWindows();
 								}
 							});

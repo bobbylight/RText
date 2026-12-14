@@ -40,8 +40,6 @@ abstract class AbstractEnterFileNameDialog extends EscapableDialog {
 	private final NameChecker nameChecker;
 	final boolean isForFile;
 
-	private static Icon errorIcon;
-
 
 	/**
 	 * Constructor.

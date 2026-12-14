@@ -86,7 +86,7 @@ class MainPanelTransferHandler extends TransferHandler {
 
 
 	/**
-	 * Does the flavor list have the file flavor?
+	 * Returns whether the flavor list has the file flavor.
 	 *
 	 * @param flavors The flavors in which to check for the file flavor.
 	 * @return Whether <code>flavors</code> contains the file flavor.

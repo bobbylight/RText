@@ -130,9 +130,6 @@ public class RTextAreaOptionPanel extends AbstractTextAreaOptionPanel
 			setDirty(true);
 		}
 
-		else if ("AutoIndent".equals(command)) {
-		}
-
 		else if ("RemWhitespaceLines".equals(command)) {
 			setDirty(true);
 		}
@@ -221,10 +218,8 @@ public class RTextAreaOptionPanel extends AbstractTextAreaOptionPanel
 		autoInsertClosingCurlyCheckBox = createCheckBox("AutoCloseCurlys");
 		addLeftAligned(generalPanel, autoInsertClosingCurlyCheckBox, COMPONENT_VERTICAL_SPACING);
 
-		/*
-		autoIndentCheckBox = createCheckBox("AutoIndent");
-		addLeftAligned(generalPanel, autoIndentCheckBox, COMPONENT_VERTICAL_SPACING);
-		*/
+		//autoIndentCheckBox = createCheckBox("AutoIndent");
+		//addLeftAligned(generalPanel, autoIndentCheckBox, COMPONENT_VERTICAL_SPACING);
 		remWhitespaceLinesCheckBox = createCheckBox("RemWhitespaceLines");
 		addLeftAligned(generalPanel, remWhitespaceLinesCheckBox, COMPONENT_VERTICAL_SPACING);
 

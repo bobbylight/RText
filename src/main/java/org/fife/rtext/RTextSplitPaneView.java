@@ -55,6 +55,8 @@ import org.fife.ui.rtextarea.RTextScrollPane;
 class RTextSplitPaneView extends AbstractMainView
 									implements ListSelectionListener {
 
+	private static final System.Logger LOGGER = System.getLogger(RTextSplitPaneView.class.getName());
+
 	private DockableWindow listWindow;
 	private JList<DocumentInfo> documentList;
 	private DefaultListModel<DocumentInfo> listModel;
@@ -156,7 +158,7 @@ class RTextSplitPaneView extends AbstractMainView
 						try {
 							setDocumentDisplayNameAt(j, newTitle);
 						} catch (Exception e) {
-							System.err.println("Exception: " + e);
+							LOGGER.log(System.Logger.Level.WARNING, "Error setting document display name", e);
 						}
 					}
 				}

@@ -87,6 +87,8 @@ public class RText extends AbstractPluggableGUIApplication<RTextPrefs>
 			implements ActionListener, CaretListener, PropertyChangeListener,
 						RTextActionInfo, FileChooserOwner {
 
+	private static final System.Logger LOGGER = System.getLogger(RText.class.getName());
+
 	// Constants specifying the current view style.
 	public static final int TABBED_VIEW				= 0;
 	public static final int SPLIT_PANE_VIEW				= 1;
@@ -951,7 +953,7 @@ public class RText extends AbstractPluggableGUIApplication<RTextPrefs>
 		SwingUtilities.invokeLater(this::updateTextAreaIcons);
 
 		if (Boolean.getBoolean(PROPERTY_PRINT_START_TIMES)) {
-			System.err.println("preDisplayInit: " + (System.currentTimeMillis()-start));
+			LOGGER.log(System.Logger.Level.INFO, "preDisplayInit: " + (System.currentTimeMillis()-start));
 		}
 	}
 
@@ -987,7 +989,7 @@ public class RText extends AbstractPluggableGUIApplication<RTextPrefs>
 		setStatusBarVisible(prefs.statusBarVisible);
 
 		if (Boolean.getBoolean(PROPERTY_PRINT_START_TIMES)) {
-			System.err.println("preMenuBarInit: " + (System.currentTimeMillis()-start));
+			LOGGER.log(System.Logger.Level.INFO, "preMenuBarInit: " + (System.currentTimeMillis()-start));
 		}
 
 	}
@@ -1045,7 +1047,7 @@ public class RText extends AbstractPluggableGUIApplication<RTextPrefs>
 		mainView.setCodeFoldingEnabledFor(SyntaxConstants.SYNTAX_STYLE_PROTO, true);
 
 		if (Boolean.getBoolean(PROPERTY_PRINT_START_TIMES)) {
-			System.err.println("preStatusBarInit: " + (System.currentTimeMillis()-start));
+			LOGGER.log(System.Logger.Level.INFO, "preStatusBarInit: " + (System.currentTimeMillis()-start));
 		}
 
 	}
@@ -1061,7 +1063,7 @@ public class RText extends AbstractPluggableGUIApplication<RTextPrefs>
 
 		splashScreen.updateStatus(getString("CreatingToolBar"), 60);
 		if (Boolean.getBoolean(PROPERTY_PRINT_START_TIMES)) {
-			System.err.println("preToolbarInit: " + (System.currentTimeMillis()-start));
+			LOGGER.log(System.Logger.Level.INFO, "preToolbarInit: " + (System.currentTimeMillis()-start));
 		}
 
 	}

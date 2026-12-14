@@ -141,7 +141,7 @@ class SaveAsWebPageAction extends AppAction<RText> {
 		for (int i=0; i<lineCount; i++) {
 			Token token = textArea.getTokenListForLine(i);
 			while (token!=null && token.isPaintable()) {
-				if (styles[token.getType()]==null) {
+				if (styles[token.getType()] == null) {
 					temp.setLength(0);
 					temp.append(".s").append(token.getType()).append(" {\n");
 					Font font = textArea.getFontForTokenType(token.getType());

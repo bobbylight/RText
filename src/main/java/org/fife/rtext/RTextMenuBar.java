@@ -113,8 +113,6 @@ public class RTextMenuBar extends MenuBar<RText>
 	private JMenuItem cutItem;
 	private JMenuItem copyItem;
 	private JMenuItem copyAsStyledTextItem;
-	private JMenuItem copyAsStyledTextMonokaiItem;
-	private JMenuItem copyAsStyledTextEclipseItem;
 	private JMenuItem pasteItem;
 	private JMenuItem deleteItem;
 	private JMenuItem findItem;
@@ -536,41 +534,39 @@ public class RTextMenuBar extends MenuBar<RText>
 		increaseFontSizesItem = createMenuItem(a);
 		fontSizesMenu.add(increaseFontSizesItem);
 		viewMenu.add(fontSizesMenu);
-		/*
-		// Text orientation submenu
-		JMenu orientMenu = createMenu(menuMsg, "TextOrientation");
-		ltrItem = createRadioButtonMenuItem(
-				rtext.getAction(RText.LTR_ACTION),
-				null, menuMsg.getString("DescLeftToRight"));
-		orientMenu.add(ltrItem);
-		rtlItem = createRadioButtonMenuItem(
-				rtext.getAction(RText.RTL_ACTION),
-				null, menuMsg.getString("DescRightToLeft"));
-		orientMenu.add(rtlItem);
-		ButtonGroup bg = new ButtonGroup();
-		bg.add(ltrItem);
-		bg.add(rtlItem);
-		viewMenu.add(orientMenu);
-
-		viewMenu.addSeparator();
-
-		// Split view submenu.
-		JMenu splitViewMenu = createMenu(menuMsg, "MenuSplitView",
-									"MenuSplitViewMnemonic");
-		splitHorizItem = createRadioButtonMenuItem(
-				rtext.getAction(RText.VIEW_SPLIT_HORIZ_ACTION),
-				null, menuMsg.getString("DescSplitViewHoriz"));
-		splitViewMenu.add(splitHorizItem);
-		splitVertItem = createRadioButtonMenuItem(
-				rtext.getAction(RText.VIEW_SPLIT_VERT_ACTION),
-				null, menuMsg.getString("DescSplitViewVert"));
-		splitViewMenu.add(splitVertItem);
-		splitNoneItem = createRadioButtonMenuItem(
-				rtext.getAction(RText.VIEW_SPLIT_NONE_ACTION),
-				null, menuMsg.getString("DescSplitViewNone"));
-		splitViewMenu.add(splitNoneItem);
-		viewMenu.add(splitViewMenu);
-		*/
+		//// Text orientation submenu
+		//JMenu orientMenu = createMenu(menuMsg, "TextOrientation");
+		//ltrItem = createRadioButtonMenuItem(
+		//		rtext.getAction(RText.LTR_ACTION),
+		//		null, menuMsg.getString("DescLeftToRight"));
+		//orientMenu.add(ltrItem);
+		//rtlItem = createRadioButtonMenuItem(
+		//		rtext.getAction(RText.RTL_ACTION),
+		//		null, menuMsg.getString("DescRightToLeft"));
+		//orientMenu.add(rtlItem);
+		//ButtonGroup bg = new ButtonGroup();
+		//bg.add(ltrItem);
+		//bg.add(rtlItem);
+		//viewMenu.add(orientMenu);
+		//
+		//viewMenu.addSeparator();
+		//
+		//// Split view submenu.
+		//JMenu splitViewMenu = createMenu(menuMsg, "MenuSplitView",
+		//							"MenuSplitViewMnemonic");
+		//splitHorizItem = createRadioButtonMenuItem(
+		//		rtext.getAction(RText.VIEW_SPLIT_HORIZ_ACTION),
+		//		null, menuMsg.getString("DescSplitViewHoriz"));
+		//splitViewMenu.add(splitHorizItem);
+		//splitVertItem = createRadioButtonMenuItem(
+		//		rtext.getAction(RText.VIEW_SPLIT_VERT_ACTION),
+		//		null, menuMsg.getString("DescSplitViewVert"));
+		//splitViewMenu.add(splitVertItem);
+		//splitNoneItem = createRadioButtonMenuItem(
+		//		rtext.getAction(RText.VIEW_SPLIT_NONE_ACTION),
+		//		null, menuMsg.getString("DescSplitViewNone"));
+		//splitViewMenu.add(splitNoneItem);
+		//viewMenu.add(splitViewMenu);
 
 		JMenu dwMenu = createMenu(menuMsg, "MenuDockedWindows");
 		registerMenuByName(MENU_DOCKED_WINDOWS, dwMenu);

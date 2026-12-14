@@ -212,7 +212,7 @@ public class FindInFilesDialog extends AbstractSearchDialog {
 		resultsPanel.add(resultsScrollPane);
 
 		// Make the "status bar."
-		statusBar = new org.fife.ui.StatusBar();
+		statusBar = new StatusBar();
 
 		// Initialize some variables.
 		eventListenerList = new EventListenerList();
@@ -593,7 +593,7 @@ public class FindInFilesDialog extends AbstractSearchDialog {
 		// Process the listeners last to first, notifying
 		// those that are interested in this event
 		for (int i = listeners.length-2; i>=0; i-=2) {
-			if (listeners[i]==FindInFilesListener.class) {
+			if (listeners[i] == FindInFilesListener.class) {
 				((FindInFilesListener)listeners[i+1]).
 									findInFilesFileSelected(e);
 			}
